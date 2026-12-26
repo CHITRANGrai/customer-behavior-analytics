@@ -23,7 +23,7 @@ USE customer_behavior;
 SELECT COUNT(*) FROM customer;
 ```
 
-The query should return `3900`.
+The query should return `3900`. Then run `python scripts/run_business_queries.py` to confirm the ten business queries still match `docs/sql_results_summary.md`.
 
 ## Open the project
 
