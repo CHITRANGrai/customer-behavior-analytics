@@ -1,7 +1,7 @@
 -- Customer behavior business analysis
 -- Engine: MySQL 8
 -- Schema: customer_behavior.customer
--- Author: CHITRANG
+-- CHITRANG
 
 USE customer_behavior;
 

@@ -1,9 +1,9 @@
-Create a 9-slide professional analytics presentation. Author and owner: CHITRANG (angrypicnic99@gmail.com). Do not add any other author, source credit, tutorial mention, or external link.
+Create a 9-slide professional analytics presentation for CHITRANG (angrypicnic99@gmail.com).
 
 Title: Customer Shopping Behavior Analysis
 Subtitle: Uncovering insights from 3,900 purchases to guide strategic business decisions
 
-Use only these verified figures:
+Use these figures from my analysis:
 - 3,900 purchases
 - Total revenue $233,081
 - Average purchase amount $59.76
@@ -33,4 +33,4 @@ Slide plan:
 8. Next steps: monthly MySQL refresh, subscription conversion tracking, high-value discount test
 9. Close with CHITRANG and angrypicnic99@gmail.com
 
-Visual style: clean light background, magenta header accent, purple KPI numbers, navy charts. Keep language direct and numeric. No filler claims.
+Visual style: clean light background, magenta header accent, purple KPI numbers, navy charts. Keep language direct and numeric.

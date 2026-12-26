@@ -1,10 +1,10 @@
 # Gamma Slide Outline
 
-**Author:** CHITRANG  
-**Contact:** angrypicnic99@gmail.com  
+**CHITRANG**  
+angrypicnic99@gmail.com  
 **Deck title:** Customer Shopping Behavior Analysis
 
-Use only the verified figures in this outline.
+I use the figures below exactly as they came out of my MySQL queries and dashboard.
 
 ## Slide 1 — Title
 
@@ -78,4 +78,4 @@ Use only the verified figures in this outline.
 - Add a monthly refresh from MySQL into Power BI
 - Test a high-value discount rule for orders already above the average basket
 - Expand Outerwear analysis if more products are added later
-- Rebuild the Gamma deck from `docs/gamma_import_prompt.txt` under CHITRANG
+- Rebuild the Gamma deck from `docs/gamma_import_prompt.txt`

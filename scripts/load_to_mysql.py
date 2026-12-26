@@ -1,4 +1,4 @@
-"""Create the MySQL database and load the cleaned customer table idempotently."""
+"""Create my MySQL database and load the cleaned customer table."""
 
 from __future__ import annotations
 

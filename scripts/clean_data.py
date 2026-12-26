@@ -1,4 +1,4 @@
-"""Clean the retail shopping extract and write an analysis-ready CSV."""
+"""Clean my retail shopping extract and write an analysis-ready CSV."""
 
 from __future__ import annotations
 

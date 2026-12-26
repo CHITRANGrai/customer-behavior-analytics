@@ -1,4 +1,4 @@
-"""Run the MySQL business queries and confirm the verified headline results."""
+"""Run my MySQL business queries and confirm the headline results."""
 
 from __future__ import annotations
 

@@ -1,9 +1,9 @@
 # Power BI Dashboard Build Guide
 
-**Author:** CHITRANG  
-**Contact:** angrypicnic99@gmail.com
+**CHITRANG**  
+angrypicnic99@gmail.com
 
-This guide connects the Customer Behavior Dashboard to the MySQL table created by `scripts/load_to_mysql.py`.
+I use this guide to connect the Customer Behavior Dashboard to the MySQL table created by `scripts/load_to_mysql.py`.
 
 ## Prerequisites
 

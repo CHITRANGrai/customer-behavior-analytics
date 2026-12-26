@@ -1,13 +1,13 @@
 # SQL Results Summary
 
-**Author:** CHITRANG  
-**Contact:** angrypicnic99@gmail.com  
+**CHITRANG**  
+angrypicnic99@gmail.com  
 **Engine:** MySQL 8.0.46  
 **Database:** `customer_behavior`  
 **Table:** `customer`  
 **Rows loaded:** 3,900
 
-All figures below were produced by running `sql/business_queries.sql` against the loaded MySQL table. `scripts/run_business_queries.py` re-executes those ten queries and checks the headline counts, revenue totals, ratings, shipping averages, segments, and repeat-buyer totals.
+I ran `sql/business_queries.sql` against the loaded MySQL table and recorded the results below. `scripts/run_business_queries.py` re-executes those ten queries and checks the headline counts, revenue totals, ratings, shipping averages, segments, and repeat-buyer totals.
 
 ## Snapshot
 

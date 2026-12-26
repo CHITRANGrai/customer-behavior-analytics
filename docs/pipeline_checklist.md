@@ -1,9 +1,9 @@
 # Pipeline Checklist
 
-**Author:** CHITRANG  
-**Contact:** angrypicnic99@gmail.com
+**CHITRANG**  
+angrypicnic99@gmail.com
 
-Use this checklist to reproduce the customer behavior project from the raw extract through the dashboard and presentation.
+I use this checklist to rebuild the project from the raw extract through the dashboard and presentation.
 
 ## 1. Inspect and clean
 
@@ -37,7 +37,7 @@ Confirm `customer_behavior.customer` contains 3,900 rows.
 python scripts/run_business_queries.py
 ```
 
-The script executes the ten queries in `sql/business_queries.sql` and checks the verified headline results in `docs/sql_results_summary.md`.
+The script executes the ten queries in `sql/business_queries.sql` and checks the headline results in `docs/sql_results_summary.md`.
 
 ## 4. Open the dashboard
 

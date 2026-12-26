@@ -1,4 +1,4 @@
-"""Assert the cleaned customer extract matches the required preparation rules."""
+"""Check that my cleaned customer extract matches the preparation rules."""
 
 from __future__ import annotations
 

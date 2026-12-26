@@ -1,4 +1,4 @@
-"""Generate the Customer Behavior Dashboard PBIP project."""
+"""Build my Customer Behavior Dashboard PBIP project."""
 
 from __future__ import annotations
 
