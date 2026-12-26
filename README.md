@@ -108,7 +108,7 @@ I added:
 
 I load the cleaned file into `customer_behavior.customer` with `scripts/load_to_mysql.py`. The database login stays in `.env`, which is not committed.
 
-The ten business questions are in `sql/business_queries.sql`. My query results are in `docs/sql_results_summary.md`, and the written findings are in `docs/project_report.md`.
+The ten business questions are in `sql/business_queries.sql`. My query results are in `docs/sql_results_summary.md`, and the written report is in [`docs/project_report.md`](docs/project_report.md).
 
 ![SQL window with queries 1 and 2](docs/images/sql_window_queries_1.png)
 
@@ -149,9 +149,42 @@ Then open `powerbi/customer_behavior_dashboard.pbip` or `powerbi/customer_behavi
 
 The step-by-step checklist is in `docs/pipeline_checklist.md`.
 
+## Project report
+
+The written report is [`docs/project_report.md`](docs/project_report.md). It covers the problem, what I solved, how I solved it, the MySQL findings, and the recommendations.
+
 ## Presentation
 
-I use `docs/gamma_slides_outline.md` and `docs/gamma_import_prompt.txt` to build the slide deck. After signing in to Gamma as CHITRANG, I paste the import prompt and export the deck as PPTX or PDF.
+The 18-slide deck is on Gamma: [Customer Shopping Behavior Analysis](https://gamma.app/docs/Customer-Shopping-Behavior-Analysis-p9psjvolo5milih)
+
+The deck explains the problem, the cleaned dataset, the MySQL load, category and product findings, gender, age, shipping, ratings, subscription, loyalty, discounts, the Power BI dashboard, six recommendations, and next steps. Anyone with the link can view it.
+
+1. Title and KPIs: 3,900 purchases, $233,081 revenue, $59.76 average purchase, 3.75 average rating
+2. Problem statement
+3. Dataset at a glance
+4. Cleaning the data
+5. Loading into MySQL
+6. Category revenue
+7. Top products by purchases
+8. Revenue by gender
+9. Age groups
+10. Shipping
+11. Top ratings
+12. Subscription and basket size
+13. Loyalty segments
+14. Discounts and order value
+15. Power BI dashboard
+16. Six recommendations from the data
+17. Next steps and limits
+18. Thank you
+
+![Presentation revenue by category](docs/images/presentation/category_revenue.png)
+
+![Presentation revenue by gender](docs/images/presentation/gender_revenue.png)
+
+![Presentation loyalty segments](docs/images/presentation/loyalty_segments.png)
+
+The outline and import prompt are in `docs/gamma_slides_outline.md` and `docs/gamma_import_prompt.txt`.
 
 ## Repository
 

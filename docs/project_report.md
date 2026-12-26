@@ -3,26 +3,57 @@
 **CHITRANG**  
 angrypicnic99@gmail.com
 
-I analyzed 3,900 purchase records to see who buys, what they buy, and how subscription, discount, shipping, and age show up in revenue. I cleaned the extract in Python, stored it in MySQL, answered ten SQL questions, and built the Power BI dashboard from the same table.
+## Problem
+
+A raw retail extract does not show where revenue comes from or which customer groups deserve attention. The source file had 3,900 purchase records and 18 columns. `Review Rating` had 37 missing values. `discount_applied` and `promo_code_used` repeated the same flag on every row. Age and purchase frequency were stored in a form that was hard to compare across groups.
+
+Without a cleaned table, a MySQL warehouse, and a dashboard, I could not answer the questions that matter for this business:
+
+- Which categories and age groups drive revenue?
+- Do subscribers spend more than non-subscribers?
+- How do discounts and shipping relate to order value?
+- Which customers are already loyal, and where should retention offers go?
+
+## What I solved
+
+I turned the extract into a decision-ready analysis. After cleaning, loading, querying, and building the dashboard, the results are:
+
+- 3,900 customers and $233,081 in revenue
+- Average purchase amount $59.76 and average review rating 3.75
+- Clothing and Accessories produce most of the revenue
+- Subscription status does not raise the average basket
+- Male customers account for $157,890 of revenue
+- 3,116 of the 3,900 customers are already loyal
+
+Those findings are specific enough to guide assortment, discount, subscription, and retention decisions.
+
+## How I solved it
+
+1. I cleaned the data in Python. I filled missing review ratings with the median rating of the same category, standardized the column names, created `age_group` and `purchase_frequency_days`, and dropped the redundant promo-code field.
+2. I loaded the cleaned table into MySQL as `customer_behavior.customer`.
+3. I wrote and ran ten SQL queries for revenue, discounts, ratings, shipping, subscription, loyalty, and age.
+4. I built an interactive Power BI dashboard from the same MySQL table, with KPI cards, category and age-group charts, and slicers for subscription, gender, category, and shipping type.
 
 ![Customer Behavior Dashboard](images/dashboard.png)
 
+![Power BI dashboard](images/dashboard_powerbi.png)
+
 ## Data preparation
 
-The raw file has 3,900 rows and 18 columns. `Review Rating` had 37 missing values. I filled those with the median rating of the same product category, and no nulls remained.
+The raw file is `data/customer_shopping_behavior.csv`. It has 3,900 rows and 18 columns. I filled the 37 missing review ratings with the median rating of the same product category, and no nulls remained.
 
 I converted the column names to snake_case and stored purchase amount as `purchase_amount`. I added:
 
 - `age_group`, from quartile bins labeled Young Adult, Adult, Middle-Aged, and Senior
 - `purchase_frequency_days`, mapping Weekly=7, Fortnightly=14, Bi-Weekly=14, Monthly=30, Quarterly=90, Every 3 Months=90, and Annually=365
 
-`discount_applied` and `promo_code_used` matched on every row, so I dropped `promo_code_used`.
+`discount_applied` and `promo_code_used` matched on every row, so I dropped `promo_code_used`. The cleaned file is `data/customer_behavior_cleaned.csv`, with 3,900 rows and zero nulls.
 
 ## MySQL
 
 I load the cleaned CSV into MySQL with SQLAlchemy and PyMySQL. The login comes from `.env`. The loader creates `customer_behavior` if needed, replaces `customer`, and checks that 3,900 rows landed in the table.
 
-All ten business questions run as MySQL SQL against that table. The dashboard reads the same table.
+All ten business questions run as MySQL SQL against that table. The dashboard reads the same table. The queries are in `sql/business_queries.sql`, and the recorded results are in `docs/sql_results_summary.md`.
 
 ## Headline metrics
 
@@ -84,3 +115,7 @@ All ten business questions run as MySQL SQL against that table. The dashboard re
 ## Limits
 
 Each row is one purchase record, not a full customer lifetime ledger. Outerwear has only two products. Ratings cluster tightly, so small rank changes should not drive assortment cuts on their own.
+
+## Presentation
+
+The 18-slide deck is on Gamma: [Customer Shopping Behavior Analysis](https://gamma.app/docs/Customer-Shopping-Behavior-Analysis-p9psjvolo5milih)
