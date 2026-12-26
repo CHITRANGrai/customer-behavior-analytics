@@ -3,7 +3,11 @@
 **CHITRANG**  
 angrypicnic99@gmail.com
 
-I built this project to study 3,900 retail purchases and turn them into decisions I can defend with numbers. I cleaned the raw extract in Python, loaded it into MySQL, answered the business questions in SQL, and built an interactive Power BI dashboard from the same table.
+I built this project because a raw retail extract does not tell a business where revenue actually comes from. The file had 3,900 purchase records, 18 columns, and 37 missing review ratings. Discount and promo flags repeated the same information. Age and purchase frequency were stored in a form that was hard to compare. Without cleaning, a warehouse table, and a dashboard, I could not answer the questions that matter: which categories and age groups drive revenue, whether subscribers spend more, how discounts and shipping relate to order value, and which customers are already loyal.
+
+The problem I solved is turning that messy extract into a decision-ready analysis. After the work, the business can see that Clothing and Accessories produce most of the $233,081 revenue, that subscription status does not raise the average basket, that male customers account for $157,890 of revenue, and that 3,116 of the 3,900 customers are already loyal. Those findings are specific enough to guide assortment, discount, subscription, and retention decisions.
+
+I solved it in four steps. First, I cleaned the data in Python: I filled missing review ratings with the median rating of the same category, standardized the column names, created `age_group` and `purchase_frequency_days`, and dropped the redundant promo-code field. Second, I loaded the cleaned table into MySQL as `customer_behavior.customer`. Third, I wrote and ran ten SQL queries for revenue, discounts, ratings, shipping, subscription, loyalty, and age. Fourth, I built an interactive Power BI dashboard from the same MySQL table, with KPI cards, category and age-group charts, and slicers for subscription, gender, category, and shipping type. The result is one pipeline from raw CSV to verified numbers and a dashboard I can filter and explain.
 
 ## Dataset
 
