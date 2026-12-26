@@ -188,4 +188,8 @@ The outline and import prompt are in `docs/gamma_slides_outline.md` and `docs/ga
 
 ## Repository
 
-https://github.com/CHITRANGrai/customer-behavior-analytics
+GitHub: https://github.com/CHITRANGrai/customer-behavior-analytics
+
+Project report: [`docs/project_report.md`](docs/project_report.md)
+
+Presentation: [Customer Shopping Behavior Analysis](https://gamma.app/docs/Customer-Shopping-Behavior-Analysis-p9psjvolo5milih)
