@@ -1,0 +1,197 @@
+table customer
+	lineageTag: 935c49fa-52d9-4411-8b60-02703de49aeb
+
+	measure 'Number of Customers' = COUNTROWS('customer')
+		formatString: #,0
+		lineageTag: aac84fbf-e10f-44ee-aa97-b9624ce7b0d6
+
+	measure 'Average Purchase Amount' = AVERAGE('customer'[purchase_amount])
+		formatString: $#,0.00
+		lineageTag: db1d8c73-84a9-4b04-a528-ac2719486f4f
+
+	measure 'Average Review Rating' = AVERAGE('customer'[review_rating])
+		formatString: 0.00
+		lineageTag: c94e6922-0967-42ac-970c-a5a6991f613d
+
+	measure 'Total Revenue' = SUM('customer'[purchase_amount])
+		formatString: $#,0
+		lineageTag: 2e839087-1dbf-4e4d-9118-bf55188216ad
+
+	measure 'Total Sales' = COUNTROWS('customer')
+		formatString: #,0
+		lineageTag: 483cf031-6da6-4882-bb3b-9f5a0e5ccdb3
+
+	column customer_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 315e8334-c568-4b4d-a8b9-60dc744ef4f4
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column age
+		dataType: int64
+		formatString: 0
+		lineageTag: b4cabcf2-5a95-41d1-a188-10a7caeaf91d
+		summarizeBy: average
+		sourceColumn: age
+
+		annotation SummarizationSetBy = Automatic
+
+	column gender
+		dataType: string
+		lineageTag: 2ec6f1cd-a226-4cce-835a-71ac58ceb894
+		summarizeBy: none
+		sourceColumn: gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column item_purchased
+		dataType: string
+		lineageTag: 9a833d09-9084-492f-8834-7774fbdc0ce2
+		summarizeBy: none
+		sourceColumn: item_purchased
+
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		lineageTag: 525fd9e6-db98-4c9e-b23c-a654d0e52461
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column purchase_amount
+		dataType: double
+		formatString: $#,0.00
+		lineageTag: 33b476c7-0e57-4a8a-979b-39a8b8ccfc73
+		summarizeBy: sum
+		sourceColumn: purchase_amount
+
+		annotation SummarizationSetBy = Automatic
+
+	column location
+		dataType: string
+		lineageTag: 45a535c5-a228-4d3d-aaf7-a5aef2a364a8
+		summarizeBy: none
+		sourceColumn: location
+
+		annotation SummarizationSetBy = Automatic
+
+	column size
+		dataType: string
+		lineageTag: cbcf9f26-969b-41f6-8468-c22d4ec9fa0e
+		summarizeBy: none
+		sourceColumn: size
+
+		annotation SummarizationSetBy = Automatic
+
+	column color
+		dataType: string
+		lineageTag: 21dc8a6a-bdd3-4da6-aea1-79f3a946566d
+		summarizeBy: none
+		sourceColumn: color
+
+		annotation SummarizationSetBy = Automatic
+
+	column season
+		dataType: string
+		lineageTag: 3ab66d57-98a8-483d-b029-30205e44c3ef
+		summarizeBy: none
+		sourceColumn: season
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_rating
+		dataType: double
+		formatString: 0.00
+		lineageTag: dc3764f1-1806-4840-8607-45db63fadb54
+		summarizeBy: average
+		sourceColumn: review_rating
+
+		annotation SummarizationSetBy = Automatic
+
+	column subscription_status
+		dataType: string
+		lineageTag: dec8f2e2-4691-47d1-84cb-2242f95c77c8
+		summarizeBy: none
+		sourceColumn: subscription_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipping_type
+		dataType: string
+		lineageTag: 1beafb83-55ef-45ce-b476-b5192d2a9582
+		summarizeBy: none
+		sourceColumn: shipping_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column discount_applied
+		dataType: string
+		lineageTag: fe96a666-7197-4f60-a583-f3f23bdacaf3
+		summarizeBy: none
+		sourceColumn: discount_applied
+
+		annotation SummarizationSetBy = Automatic
+
+	column previous_purchases
+		dataType: int64
+		formatString: 0
+		lineageTag: a6534cc5-be08-42fe-8aa0-a06375108001
+		summarizeBy: average
+		sourceColumn: previous_purchases
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_method
+		dataType: string
+		lineageTag: f4e058e1-569e-4055-827e-cb122ce948ad
+		summarizeBy: none
+		sourceColumn: payment_method
+
+		annotation SummarizationSetBy = Automatic
+
+	column frequency_of_purchases
+		dataType: string
+		lineageTag: 69e3f5b2-e7c6-46d0-83f9-bb23d00c0899
+		summarizeBy: none
+		sourceColumn: frequency_of_purchases
+
+		annotation SummarizationSetBy = Automatic
+
+	column age_group
+		dataType: string
+		lineageTag: 6d3eb6d6-d378-42dc-8ef2-1315202ad02c
+		summarizeBy: none
+		sourceColumn: age_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column purchase_frequency_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 07f62a17-d7a6-4a07-a225-62bbb061deeb
+		summarizeBy: average
+		sourceColumn: purchase_frequency_days
+
+		annotation SummarizationSetBy = Automatic
+
+	partition customer = m
+		mode: import
+		source =
+				let
+				    Mysql = MySQL.Database("localhost", "customer_behavior"),
+				    customer_table = Mysql{[Schema="customer_behavior", Item="customer"]}[Data],
+				    TypedMysql = Table.TransformColumnTypes(customer_table, {{"customer_id", Int64.Type}, {"age", Int64.Type}, {"gender", type text}, {"item_purchased", type text}, {"category", type text}, {"purchase_amount", type number}, {"location", type text}, {"size", type text}, {"color", type text}, {"season", type text}, {"review_rating", type number}, {"subscription_status", type text}, {"shipping_type", type text}, {"discount_applied", type text}, {"previous_purchases", Int64.Type}, {"payment_method", type text}, {"frequency_of_purchases", type text}, {"age_group", type text}, {"purchase_frequency_days", Int64.Type}}),
+				    CsvFallback = Csv.Document(File.Contents("C:\\Users\\angry\\Downloads\\customer-behavior-analytics\\data\\customer_behavior_cleaned.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(CsvFallback, [PromoteAllScalars=true]),
+				    TypedCsv = Table.TransformColumnTypes(Promoted, {{"customer_id", Int64.Type}, {"age", Int64.Type}, {"gender", type text}, {"item_purchased", type text}, {"category", type text}, {"purchase_amount", type number}, {"location", type text}, {"size", type text}, {"color", type text}, {"season", type text}, {"review_rating", type number}, {"subscription_status", type text}, {"shipping_type", type text}, {"discount_applied", type text}, {"previous_purchases", Int64.Type}, {"payment_method", type text}, {"frequency_of_purchases", type text}, {"age_group", type text}, {"purchase_frequency_days", Int64.Type}}),
+				    Typed = try TypedMysql otherwise TypedCsv
+				in
+				    Typed
+
+	annotation PBI_ResultType = Exception
+
