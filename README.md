@@ -20,9 +20,9 @@ End-to-end retail analysis of 3,900 shopping records. Python cleans the extract,
 ```
 data/                     Raw and cleaned CSV files
 notebooks/                Exploratory analysis and cleaning notebook
-scripts/                  Cleaning, MySQL load, and Power BI project builder
+scripts/                  Cleaning, verification, MySQL load, and Power BI project builder
 sql/                      MySQL business queries
-docs/                     SQL results, project report, Gamma outline
+docs/                     SQL results, pipeline checklist, project report, Gamma outline
 powerbi/                  PBIP project, theme, build guide, and PBIX
 ```
 
@@ -44,10 +44,11 @@ MYSQL_USER=root
 MYSQL_PASSWORD=
 ```
 
-3. Clean the raw extract:
+3. Clean the raw extract and confirm the cleaned file:
 
 ```powershell
 python scripts/clean_data.py
+python scripts/verify_cleaned_data.py
 ```
 
 4. Load MySQL:
@@ -56,9 +57,17 @@ python scripts/clean_data.py
 python scripts/load_to_mysql.py
 ```
 
-5. Run the SQL in `sql/business_queries.sql`. Verified outputs are in `docs/sql_results_summary.md`.
+5. Run the SQL in `sql/business_queries.sql`, or execute and check all ten queries:
+
+```powershell
+python scripts/run_business_queries.py
+```
+
+Verified outputs are in `docs/sql_results_summary.md`. The full reproduction order is in `docs/pipeline_checklist.md`.
 
 6. Open `powerbi/customer_behavior_dashboard.pbip` in Power BI Desktop. Connection steps are in `powerbi/dashboard_build_guide.md`.
+
+Repository: https://github.com/CHITRANGrai/customer-behavior-analytics
 
 ## Cleaning rules
 
