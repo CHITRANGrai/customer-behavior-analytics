@@ -1,0 +1,39 @@
+{
+  "name": "Customer Behavior",
+  "dataColors": [
+    "#1A237E",
+    "#E91E8C",
+    "#7B1FA2",
+    "#283593",
+    "#5C6BC0",
+    "#F472B6"
+  ],
+  "background": "#F4F5F8",
+  "foreground": "#1F2937",
+  "tableAccent": "#7B1FA2",
+  "good": "#15803D",
+  "bad": "#B91C1C",
+  "neutral": "#6B7280",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 12,
+      "color": "#7B1FA2"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 12,
+      "color": "#1F2937"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 10,
+      "color": "#1F2937"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 28,
+      "color": "#7B1FA2"
+    }
+  }
+}
