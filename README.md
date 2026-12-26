@@ -1,40 +1,112 @@
-# Customer Behavior Analytics
+# Customer Shopping Behavior Analysis
 
-**Author:** CHITRANG  
-**Contact:** angrypicnic99@gmail.com
+**CHITRANG**  
+angrypicnic99@gmail.com
 
-End-to-end retail analysis of 3,900 shopping records. Python cleans the extract, MySQL stores the analysis table, SQL answers the business questions, and Power BI presents the interactive dashboard.
+I built this project to study 3,900 retail purchases and turn them into decisions I can defend with numbers. I cleaned the raw extract in Python, loaded it into MySQL, answered the business questions in SQL, and built an interactive Power BI dashboard from the same table.
 
-## Verified headline metrics
+![Customer Behavior Dashboard](docs/images/dashboard.png)
+
+![Power BI Customer Behavior Dashboard](docs/images/dashboard_powerbi.png)
+
+## What the data shows
 
 | Metric | Value |
-| --- | --- |
+| --- | ---: |
 | Customers | 3,900 |
 | Total revenue | $233,081 |
 | Average purchase amount | $59.76 |
 | Average review rating | 3.75 |
-| Subscriber share | 27% |
+| Subscribers | 1,053 (27%) |
+| Non-subscribers | 2,847 (73%) |
 
-## Project layout
+Clothing and Accessories carry most of the revenue. Subscription status does not raise the average basket. Male customers account for $157,890 of revenue, and female customers account for $75,191.
 
-```
-data/                     Raw and cleaned CSV files
-notebooks/                Exploratory analysis and cleaning notebook
-scripts/                  Cleaning, verification, MySQL load, and Power BI project builder
-sql/                      MySQL business queries
-docs/                     SQL results, pipeline checklist, project report, Gamma outline
-powerbi/                  PBIP project, theme, build guide, and PBIX
-```
+## Dashboard
 
-## Setup
+The Power BI page is a 1500 x 820 canvas. The left side holds the slicers for Subscription Status, Gender, Category, and Shipping Type. The KPI cards show customer count, average purchase amount, and average review rating. The rest of the page shows subscription mix, category revenue and sales, and age-group revenue and sales. Every slicer cross-filters the page.
 
-1. Create a virtual environment if you want one, then install dependencies:
+Open `powerbi/customer_behavior_dashboard.pbix` in Power BI Desktop to use the slicers. My connection notes are in `powerbi/dashboard_build_guide.md`.
+
+![Power BI dashboard window](docs/images/dashboard_powerbi.png)
+
+![Dashboard layout](docs/images/dashboard.png)
+
+## Visualizations
+
+### Subscription mix
+
+![Subscription status donut](docs/images/subscription_donut.png)
+
+73% of customers are not subscribed. The subscribed group is 27% of the file.
+
+### Category performance
+
+![Revenue by category](docs/images/revenue_by_category.png)
+
+![Sales by category](docs/images/sales_by_category.png)
+
+| Category | Revenue | Sales |
+| --- | ---: | ---: |
+| Clothing | $104,264 | 1,737 |
+| Accessories | $74,200 | 1,240 |
+| Footwear | $36,093 | 599 |
+| Outerwear | $18,524 | 324 |
+
+### Age group performance
+
+![Revenue by age group](docs/images/revenue_by_age_group.png)
+
+![Sales by age group](docs/images/sales_by_age_group.png)
+
+Young Adults lead revenue at $62,143. Middle-Aged customers follow at $59,197, then Adults at $55,978 and Seniors at $55,763.
+
+### Gender, shipping, loyalty, and discounts
+
+![Revenue by gender](docs/images/revenue_by_gender.png)
+
+![Average purchase amount by shipping type](docs/images/shipping_average.png)
+
+![Customers by segment](docs/images/customer_segments.png)
+
+![Top products by discount rate](docs/images/discount_rates.png)
+
+Express orders average $60.48 and Standard orders average $58.46. Loyal customers, with more than 10 previous purchases, are 3,116 of the 3,900 records. Hats have the highest discount rate at 50.00%.
+
+## Python and SQL windows
+
+I clean the extract in Python, then answer the business questions in MySQL.
+
+![Python cleaning script](docs/images/python_window.png)
+
+![Python analysis notebook](docs/images/python_notebook.png)
+
+![SQL business queries](docs/images/sql_window.png)
+
+## How I prepared the data
+
+The raw file is `data/customer_shopping_behavior.csv`. I filled 37 missing review ratings with the median rating of the same category, renamed the columns to snake_case, and stored purchase amount as `purchase_amount`.
+
+I added:
+
+- `age_group` from quartile bins: Young Adult, Adult, Middle-Aged, Senior
+- `purchase_frequency_days` from Weekly=7 through Annually=365
+
+`discount_applied` and `promo_code_used` matched on every row, so I dropped `promo_code_used`. The cleaned file is `data/customer_behavior_cleaned.csv`.
+
+## How I loaded MySQL and ran the analysis
+
+I load the cleaned file into `customer_behavior.customer` with `scripts/load_to_mysql.py`. The database login stays in `.env`, which is not committed.
+
+The ten business questions are in `sql/business_queries.sql`. My query results are in `docs/sql_results_summary.md`, and the written findings are in `docs/project_report.md`.
+
+## Run the project
 
 ```powershell
 python -m pip install -r requirements.txt
 ```
 
-2. Copy `.env.example` to `.env` and set the local MySQL password.
+Copy `.env.example` to `.env` and set the local MySQL password:
 
 ```
 MYSQL_HOST=localhost
@@ -44,54 +116,21 @@ MYSQL_USER=root
 MYSQL_PASSWORD=
 ```
 
-3. Clean the raw extract and confirm the cleaned file:
-
 ```powershell
 python scripts/clean_data.py
 python scripts/verify_cleaned_data.py
-```
-
-4. Load MySQL:
-
-```powershell
 python scripts/load_to_mysql.py
-```
-
-5. Run the SQL in `sql/business_queries.sql`, or execute and check all ten queries:
-
-```powershell
 python scripts/run_business_queries.py
 ```
 
-Verified outputs are in `docs/sql_results_summary.md`. The full reproduction order is in `docs/pipeline_checklist.md`.
+Then open `powerbi/customer_behavior_dashboard.pbip` or `powerbi/customer_behavior_dashboard.pbix`.
 
-6. Open `powerbi/customer_behavior_dashboard.pbip` in Power BI Desktop. Connection steps are in `powerbi/dashboard_build_guide.md`.
+The step-by-step checklist is in `docs/pipeline_checklist.md`.
 
-Repository: https://github.com/CHITRANGrai/customer-behavior-analytics
+## Presentation
 
-## Cleaning rules
+I use `docs/gamma_slides_outline.md` and `docs/gamma_import_prompt.txt` to build the slide deck. After signing in to Gamma as CHITRANG, I paste the import prompt and export the deck as PPTX or PDF.
 
-- Missing `Review Rating` values are filled with the median rating of the same category.
-- Column names are converted to snake_case, and purchase amount is stored as `purchase_amount`.
-- `age_group` uses quartile bins: Young Adult, Adult, Middle-Aged, Senior.
-- `purchase_frequency_days` maps Weekly=7, Fortnightly=14, Bi-Weekly=14, Monthly=30, Quarterly=90, Every 3 Months=90, Annually=365.
-- `promo_code_used` is dropped when it matches `discount_applied` on every row.
+## Repository
 
-## Dashboard
-
-The Power BI page uses a 1500 x 820 canvas, a centered `Customer Behavior Dashboard` header, four slicers, three KPI cards, a subscription donut, category column charts, and age-group bar charts. Slicers cross-filter the page.
-
-## Gamma presentation
-
-1. Open Gamma and sign in as CHITRANG (`angrypicnic99@gmail.com`).
-2. Create a new presentation from a prompt.
-3. Paste the full contents of `docs/gamma_import_prompt.txt`.
-4. Keep the verified figures unchanged.
-5. Export the deck as PPTX or PDF.
-6. Store the exported file with this project under CHITRANG.
-
-The slide-by-slide outline is in `docs/gamma_slides_outline.md`.
-
-## Report
-
-The written findings and recommendations are in `docs/project_report.md`.
+https://github.com/CHITRANGrai/customer-behavior-analytics
