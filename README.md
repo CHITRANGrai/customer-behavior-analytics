@@ -5,6 +5,12 @@ angrypicnic99@gmail.com
 
 I built this project to study 3,900 retail purchases and turn them into decisions I can defend with numbers. I cleaned the raw extract in Python, loaded it into MySQL, answered the business questions in SQL, and built an interactive Power BI dashboard from the same table.
 
+## Dataset
+
+I used the Customer Shopping Trends dataset: [https://www.kaggle.com/datasets/iamsouravbanerjee/customer-shopping-trends-dataset](https://www.kaggle.com/datasets/iamsouravbanerjee/customer-shopping-trends-dataset)
+
+The raw copy in this repository is [`data/customer_shopping_behavior.csv`](data/customer_shopping_behavior.csv).
+
 ![Customer Behavior Dashboard](docs/images/dashboard.png)
 
 ![Power BI Customer Behavior Dashboard](docs/images/dashboard_powerbi.png)
@@ -85,7 +91,7 @@ I clean the extract in Python, then answer the business questions in MySQL.
 
 ## How I prepared the data
 
-The raw file is `data/customer_shopping_behavior.csv`. I filled 37 missing review ratings with the median rating of the same category, renamed the columns to snake_case, and stored purchase amount as `purchase_amount`.
+The raw file is `data/customer_shopping_behavior.csv`, taken from the [Customer Shopping Trends dataset](https://www.kaggle.com/datasets/iamsouravbanerjee/customer-shopping-trends-dataset). I filled 37 missing review ratings with the median rating of the same category, renamed the columns to snake_case, and stored purchase amount as `purchase_amount`.
 
 I added:
 
