@@ -1,0 +1,36 @@
+Create a 9-slide professional analytics presentation. Author and owner: CHITRANG (angrypicnic99@gmail.com). Do not add any other author, source credit, tutorial mention, or external link.
+
+Title: Customer Shopping Behavior Analysis
+Subtitle: Uncovering insights from 3,900 purchases to guide strategic business decisions
+
+Use only these verified figures:
+- 3,900 purchases
+- Total revenue $233,081
+- Average purchase amount $59.76
+- Average review rating 3.75
+- Subscribers 1,053 (27%), non-subscribers 2,847 (73%)
+- Male revenue $157,890, female revenue $75,191
+- Clothing revenue $104,264 and 1,737 sales
+- Accessories revenue $74,200 and 1,240 sales
+- Footwear revenue $36,093 and 599 sales
+- Outerwear revenue $18,524 and 324 sales
+- Young Adult revenue $62,143, Middle-Aged $59,197, Adult $55,978, Senior $55,763
+- Express average purchase $60.48, Standard $58.46
+- Top rated products: Gloves 3.86, Sandals 3.84, Boots 3.82, Hat 3.80, Skirt 3.78
+- 839 discounted purchases at or above the average order value, averaging $79.79 and totaling $66,942
+- Highest discount rate: Hat 50.00%
+- Segments: New 83, Returning 701, Loyal 3,116
+- Repeat buyers with previous_purchases > 5: 2,518 non-subscribers and 958 subscribers
+
+Slide plan:
+1. Title and overview
+2. Data cleaning and feature engineering: category-median rating imputation, snake_case names, age_group quartiles, purchase_frequency_days mapping, drop promo_code_used because it matched discount_applied
+3. MySQL architecture: database customer_behavior, table customer, 3,900 rows loaded from the cleaned CSV
+4. Top SQL insights using the figures above
+5. Dashboard walkthrough: 1500 x 820 canvas, KPI cards, subscription donut, category charts, age-group charts
+6. Slicer and segment takeaways: Subscription Status, Gender, Category, Shipping Type; subscription does not lift average spend
+7. Recommendations: protect Clothing and Accessories, control discount depth, measure subscriptions on retention, keep Express, focus retention on Loyal customers
+8. Next steps: monthly MySQL refresh, subscription conversion tracking, high-value discount test
+9. Close with CHITRANG and angrypicnic99@gmail.com
+
+Visual style: clean light background, magenta header accent, purple KPI numbers, navy charts. Keep language direct and numeric. No filler claims.
