@@ -106,6 +106,18 @@ I load the cleaned file into `customer_behavior.customer` with `scripts/load_to_
 
 The ten business questions are in `sql/business_queries.sql`. My query results are in `docs/sql_results_summary.md`, and the written findings are in `docs/project_report.md`.
 
+![SQL window with queries 1 and 2](docs/images/sql_window_queries_1.png)
+
+![SQL window with queries 3 and 4](docs/images/sql_window_queries_2.png)
+
+![SQL window with queries 4 and 5](docs/images/sql_window_query_5.png)
+
+![SQL window with queries 6 and 7](docs/images/sql_window_queries_3.png)
+
+![SQL window with queries 8 and 9](docs/images/sql_window_queries_4.png)
+
+![SQL window with query 10](docs/images/sql_window_queries_5.png)
+
 ## Run the project
 
 ```powershell
